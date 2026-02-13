@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¿Quieres ser mi San Valentín?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --pink-dark:  #c2185b;
+            --pink-mid:   #e91e63;
+            --pink-light: #ffb7c5;
+            --white:      #ffffff;
+            --gray:       #d0d0d0;
+            --gray-dark:  #888;
+        }
+
+        html { height: 100%; overscroll-behavior: none; }
+
+        body {
+            font-family: 'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(120deg, #ffd6e0 0%, #ffb3c6 25%, #ff85a1 50%, #ffb3c6 75%, #ffd6e0 100%);
+            background-size: 300% 300%;
+            animation: bgMove 8s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { background-position: 0% 50%; }
+            50%       { background-position: 100% 50%; }
+        }
+
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0;
+            font-size: clamp(14px, 3.5vw, 24px);
+            animation: riseUp linear infinite;
+        }
+
+        @keyframes riseUp {
+            0%   { transform: translateY(0) scale(0.8) rotate(-10deg); opacity: 0; }
+            10%  { opacity: 0.3; }
+            90%  { opacity: 0.15; }
+            100% { transform: translateY(-110vh) scale(1.2) rotate(20deg); opacity: 0; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: clamp(24px, 7vw, 40px);
+            padding: clamp(24px, 6vw, 44px) clamp(24px, 6vw, 44px) clamp(20px, 5vw, 36px);
+            text-align: center;
+            box-shadow: 0 4px 24px rgba(194, 24, 91, 0.18), 0 1px 4px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .mascot-img {
+            width: clamp(140px, 45vw, 220px);
+            height: clamp(140px, 45vw, 220px);
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--pink-light);
+            box-shadow: 0 8px 24px rgba(194,24,91,0.18);
+            margin: 0 auto clamp(14px, 3.5vw, 22px);
+            display: block;
+            animation: floatBob 3s ease-in-out infinite;
+            transition: opacity 0.35s ease;
+        }
+
+        @keyframes floatBob {
+            0%, 100% { transform: translateY(0) rotate(-2deg) scale(1);    }
+            50%       { transform: translateY(-10px) rotate(2deg) scale(1.03); }
+        }
+
+        h1 {
+            color: var(--pink-dark);
+            font-size: clamp(1.25rem, 5.5vw, 1.9rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: clamp(24px, 6vw, 40px);
+            letter-spacing: -0.01em;
+        }
+
+        .btn-area {
+            position: relative;
+            height: clamp(80px, 20vw, 110px);
+        }
+
+        #btnSi {
+            position: absolute;
+            left: 30%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            transform-origin: center center;
+            background: linear-gradient(135deg, var(--pink-mid), var(--pink-dark));
+            color: var(--white);
+            border: none;
+            border-radius: 100px;
+            padding: clamp(13px, 3.5vw, 18px) clamp(28px, 7vw, 46px);
+            font-family: inherit;
+            font-size: clamp(1rem, 4vw, 1.25rem);
+            font-weight: 900;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 6px 22px rgba(233, 30, 99, 0.42);
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+            z-index: 2;
+        }
+
+        #btnSi:active { box-shadow: 0 3px 10px rgba(233, 30, 99, 0.55); }
+
+        #btnNo {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #f0f0f0, var(--gray));
+            color: var(--gray-dark);
+            border: none;
+            border-radius: 100px;
+            padding: clamp(10px, 2.5vw, 14px) clamp(14px, 3.5vw, 22px);
+            font-family: inherit;
+            font-size: clamp(0.78rem, 2.8vw, 0.95rem);
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+            transition: opacity 0.45s ease, transform 0.2s ease;
+            z-index: 3;
+        }
+
+        #btnNo:active { transform: translateY(-50%) scale(0.95); }
+
+        .taunt {
+            min-height: 1.4em;
+            margin-top: clamp(14px, 3.5vw, 20px);
+            font-size: clamp(0.72rem, 2.5vw, 0.88rem);
+            font-weight: 700;
+            color: var(--pink-mid);
+            font-style: italic;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .taunt.visible { opacity: 1; }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #ff80ab, #f06292, #ffb7c5);
+            background-size: 300% 300%;
+        }
+
+        .overlay.show {
+            display: flex;
+            animation: bgMove 4s ease infinite, popIn 0.55s cubic-bezier(0.34,1.56,0.64,1);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+
+        .victory-card {
+            background: rgba(255, 255, 255, 0.94);
+            border-radius: clamp(24px, 7vw, 40px);
+            padding: clamp(28px, 7vw, 48px) clamp(24px, 6vw, 44px);
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 12px 50px rgba(194, 24, 91, 0.3);
+        }
+
+        .victory-img {
+            width: clamp(130px, 40vw, 200px);
+            height: clamp(130px, 40vw, 200px);
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--pink-light);
+            box-shadow: 0 8px 24px rgba(194,24,91,0.2);
+            margin: 0 auto 16px;
+            display: block;
+            animation: heartbeat 1.4s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14%       { transform: scale(1.08); }
+            28%       { transform: scale(1); }
+            42%       { transform: scale(1.05); }
+        }
+
+        .victory-card h2 {
+            color: var(--pink-dark);
+            font-size: clamp(1.3rem, 5.5vw, 2rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            animation: bounceIn 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+        }
+
+        @keyframes bounceIn {
+            from { transform: scale(0.4); opacity: 0; }
+            to   { transform: scale(1);   opacity: 1; }
+        }
+
+        .hearts-row {
+            display: block;
+            font-size: clamp(1.8rem, 8vw, 3rem);
+            margin: 8px 0;
+            animation: heartbeat 1.4s ease-in-out infinite;
+        }
+
+        .victory-card p {
+            color: var(--pink-dark);
+            font-size: clamp(0.95rem, 3.5vw, 1.2rem);
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 3px;
+            animation: fallDown linear forwards;
+        }
+
+        @keyframes fallDown {
+            0%   { opacity: 1; transform: translateY(-10px) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(105vh) rotate(680deg); }
+        }
+
+        @media (max-height: 480px) and (orientation: landscape) {
+            .mascot-img { width: 80px; height: 80px; margin-bottom: 8px; }
+            h1          { font-size: 1rem; margin-bottom: 10px; }
+            .btn-area   { height: 68px; }
+            .card       { padding: 14px 24px; }
+        }
+
+        @media (max-width: 320px) {
+            .card  { padding: 18px 12px; }
+            #btnSi { left: 26%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-hearts" id="bgHearts"></div>
+
+<div class="card">
+    <img class="mascot-img" id="mascotImg" src="imagen snoopy ppal.png" alt="mascota">
+    <h1>¿Quieres ser mi<br>San Valentín?</h1>
+    <div class="btn-area">
+        <button id="btnSi" onclick="onSi()">Sí 💕</button>
+        <button id="btnNo" onclick="onNo()">Uy no! 😬</button>
+    </div>
+    <div class="taunt" id="taunt"></div>
+</div>
+
+<div class="overlay" id="overlay">
+    <div class="victory-card">
+        <img class="victory-img" id="victoryImg" src="snoopy feliz.png" alt="victoria">
+        <h2>¡Sabía que dirías que sí! 🎉</h2>
+        <span class="hearts-row">💖💝💗💓💕</span>
+        <p>Feliz San Valentin<br>Amor de mi vidaaaaaaaaaaaaaa</p>
+    </div>
+</div>
+
+<script>
+    // ══════════════════════════════════════════════════════════
+    //   CAMBIA AQUÍ LOS NOMBRES DE TUS IMÁGENES
+    //   (deben estar en la misma carpeta que este archivo .html)
+    // ══════════════════════════════════════════════════════════
+    const IMG_INICIO = "imagen snoopy ppal.png";   // imagen al abrir la página
+    const IMG_NO     = "snoopy triste.png";         // ← PON AQUÍ TU IMAGEN DEL "NO"
+    const IMG_SI     = "snoopy feliz.png";          // imagen cuando dan SÍ
+    // ══════════════════════════════════════════════════════════
+
+    // Precarga las 3 imágenes para que no haya retraso
+    [IMG_INICIO, IMG_NO, IMG_SI].forEach(src => {
+        if (src) {
+            const img = new Image();
+            img.src = src;
+        }
+    });
+
+    // Asignar imagen de victoria al cargar
+    document.getElementById('victoryImg').src = IMG_SI;
+
+    /* ── Background hearts ── */
+    (function() {
+        const container = document.getElementById('bgHearts');
+        const emojis = ['💗','💓','💕','💖','🩷','❤️','💝'];
+        for (let i = 0; i < 20; i++) {
+            const el = document.createElement('span');
+            el.className = 'bg-heart';
+            el.textContent = emojis[i % emojis.length];
+            el.style.left = (Math.random() * 100) + 'vw';
+            const dur = 7 + Math.random() * 9;
+            el.style.animationDuration = dur + 's';
+            el.style.animationDelay    = -(Math.random() * dur) + 's';
+            container.appendChild(el);
+        }
+    })();
+
+    /* ── Variables ── */
+    const btnSi     = document.getElementById('btnSi');
+    const btnNo     = document.getElementById('btnNo');
+    const taunt     = document.getElementById('taunt');
+    const mascotImg = document.getElementById('mascotImg');
+
+    let clicks = 0;
+    let imagenCambiada = false;
+
+    const noLabels = [
+        "¿Segura? 🤔",
+        "Amoorrrrrr ",
+        "Dale otra oportunidad 🥺",
+        "¿Amor en serio?????",
+        "Última oportunidad.",
+        "Me rompes el corazón noopy",
+        "Mi reina por favorrrr",
+        "", "", ""
+    ];
+
+    const taunts = [
+        "El SÍ está creciendo 👀",
+        "Ya no puedes ignorarlo ",
+        "El SÍ lo domina todo ",
+        "Rindete corazon ",
+        "Dale, di que sí ",
+        "Por favor... 🥹",
+        "Ok amor :("
+    ];
+
+    function onNo() {
+        clicks++;
+
+        // ✅ CORRECCIÓN: Cambiar imagen al primer NO (solo si IMG_NO tiene valor)
+        if (!imagenCambiada && IMG_NO) {
+            imagenCambiada = true;
+            mascotImg.style.opacity = '0';
+            setTimeout(() => {
+                mascotImg.src = IMG_NO;
+                mascotImg.style.opacity = '1';
+            }, 350);
+        }
+
+        // Crecer el botón SÍ
+        const scale = 1 + clicks * 0.55;
+        btnSi.style.transform = `translate(-50%, -50%) scale(${scale})`;
+        btnSi.style.zIndex    = 10 + clicks;
+
+        // Desvanecer el NO
+        btnNo.style.opacity = Math.max(0.10, 1 - clicks * 0.11).toFixed(2);
+
+        // Cambiar texto del NO
+        const idx = Math.min(clicks - 1, noLabels.length - 1);
+        btnNo.textContent = noLabels[idx];
+
+        // Mostrar frase
+        const tIdx = Math.min(clicks - 1, taunts.length - 1);
+        taunt.textContent = taunts[tIdx];
+        taunt.classList.add('visible');
+
+        if (navigator.vibrate) navigator.vibrate(40);
+    }
+
+    function onSi() {
+        // ✅ CORRECCIÓN: Asegurar que la imagen del SÍ esté correctamente asignada antes de mostrar
+        document.getElementById('victoryImg').src = IMG_SI;
+        document.getElementById('overlay').classList.add('show');
+        spawnConfetti();
+        if (navigator.vibrate) navigator.vibrate([80, 40, 80, 40, 160]);
+    }
+
+    /* ── Confetti ── */
+    const confettiColors = ['#e91e63','#f06292','#ff80ab','#c2185b','#ff4081','#ffb7c5','#ad1457'];
+
+    function spawnConfetti() {
+        for (let i = 0; i < 80; i++) {
+            setTimeout(() => {
+                const el = document.createElement('div');
+                el.className = 'confetti';
+                const size = 6 + Math.random() * 8;
+                el.style.width  = size + 'px';
+                el.style.height = size + 'px';
+                el.style.backgroundColor = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                el.style.left = (Math.random() * 100) + 'vw';
+                el.style.top  = '-12px';
+                if (Math.random() > 0.5) el.style.borderRadius = '50%';
+                const dur = 2 + Math.random() * 2.5;
+                el.style.animationDuration = dur + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), dur * 1000 + 200);
+            }, i * 35);
+        }
+    }
+</script>
+</body>
+</html>
